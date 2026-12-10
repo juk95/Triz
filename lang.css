@@ -1,0 +1,23 @@
+/* 하단 중앙 언어 선택 (모든 페이지 공용) */
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap");
+body{padding-bottom:80px}
+.lang-bar{
+  position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:101;
+  display:flex; align-items:center; gap:10px; padding:8px 12px;
+  background:#0B0618; border:3px solid #39FF88; box-shadow:4px 4px 0 #5A1E8C;
+}
+.lang-bar label{font:10px "Press Start 2P",monospace; color:#39FF88; white-space:nowrap}
+.lang-bar select{
+  font:14px "DotGothic16",sans-serif; color:#FFE14D; background:#1E1238;
+  border:2px solid #4DE1FF; padding:6px 8px; cursor:pointer; width:auto; margin:0;
+}
+.lang-bar select:focus-visible{outline:2px solid #FF4FD8; outline-offset:2px}
+.lang-bar select option{background:#1E1238; color:#F2F2F2}
+
+/* 구글 번역 기본 배너/툴팁 숨기기 */
+.goog-te-banner-frame, iframe.skiptranslate, .skiptranslate > iframe,
+#goog-gt-tt, .goog-te-balloon-frame, .goog-tooltip{display:none !important}
+body{top:0 !important}
+font{background:none !important; box-shadow:none !important}
+
+@media (max-width:480px){ .lang-bar label{display:none} }
