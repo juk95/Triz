@@ -1,36 +1,71 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>발명기법 Triz + RandomNouns</title>
+    <title>Invention Technique: TRIZ + Random Words</title>
     <link rel="stylesheet" href="./triz.css">
     <script type="module" src="../count/count.js"></script>
-
 </head>
 <body>
     <div class="page-wrapper">
 
         <div class="container">
             <div class="header1">
-                <div class="he1">Triz 발명기법</div>
+                <div class="he1">TRIZ Invention Technique</div>
             </div>
 
             <div class="list">
                 <ul class="nav">
-                    <li><a href="../RandomImg/RandomImg.html">랜덤 이미지</a></li>
-                    <li><a href="#">랜덤 단어</a></li>
+                    <li><a href="../RandomImg/RandomImg.html">Random Image</a></li>
+                    <li><a href="#">Random Word</a></li>
                     <li><a href="#">-</a></li>
                     <li><a href="#">-</a></li>
                 </ul>
             </div>
 
             <div class="main">
-                <h1 class="section-title">Random Nouns</h1>
-                
-                <div id="output" class="word-flex-container"></div>
+                <h1 class="section-title">Random Words</h1>
 
-                <button onclick="displayRandomNouns('output', koreanNouns)">S T A R T (단어)</button>
+                <div id="output" class="word-flex-container">
+
+                    <div class="word-slot">
+                        <div class="word-box"><h3 id="word1">-</h3></div>
+                        <select id="type1" class="type-select" aria-label="Word 1 type">
+                            <option value="noun" selected>Noun</option>
+                            <option value="verb">Verb</option>
+                            <option value="adjective">Adjective</option>
+                            <option value="situation">Situation</option>
+                        </select>
+                    </div>
+
+                    <div class="inner-plus">+</div>
+
+                    <div class="word-slot">
+                        <div class="word-box"><h3 id="word2">-</h3></div>
+                        <select id="type2" class="type-select" aria-label="Word 2 type">
+                            <option value="noun">Noun</option>
+                            <option value="verb" selected>Verb</option>
+                            <option value="adjective">Adjective</option>
+                            <option value="situation">Situation</option>
+                        </select>
+                    </div>
+
+                    <div class="inner-plus">+</div>
+
+                    <div class="word-slot">
+                        <div class="word-box"><h3 id="word3">-</h3></div>
+                        <select id="type3" class="type-select" aria-label="Word 3 type">
+                            <option value="noun">Noun</option>
+                            <option value="verb">Verb</option>
+                            <option value="adjective" selected>Adjective</option>
+                            <option value="situation">Situation</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button id="wordButton">S T A R T (Words)</button>
 
                 <div class="section-title">Random Triz</div>
 
@@ -39,15 +74,15 @@
                         <div id="newOutput"></div>
                     </div>
                 </div>
-                
-                <button onclick="displayRandomNoun('newOutput', newKoreanNouns)">S T A R T (TRIZ)</button>
 
-                                                <aside class="ad-space">
-                 <ins class="kakao_ad_area" style="display:none;"
-                    data-ad-unit = "DAN-pLMbR4etcP17lZCH"
-                    data-ad-width = "320"
-                    data-ad-height = "100"></ins>
-                  <script type="text/javascript" src="//t1.kakaocdn.net/kas/static/ba.min.js" async></script>
+                <button id="trizButton">S T A R T (TRIZ)</button>
+
+                <aside class="ad-space">
+                    <ins class="kakao_ad_area" style="display:none;"
+                        data-ad-unit="DAN-pLMbR4etcP17lZCH"
+                        data-ad-width="320"
+                        data-ad-height="100"></ins>
+                    <script type="text/javascript" src="//t1.kakaocdn.net/kas/static/ba.min.js" async></script>
                 </aside>
 
             </div>
@@ -61,63 +96,37 @@
                 &copy; 2026-2026 juk95
             </div>
             <br>
-        </div> 
+        </div>
 
     </div>
 
+    <!-- 단어 데이터 -->
     <script src="kdata.js"></script>
     <script src="newkdata.js"></script>
-    <script>  
-        const koreanNouns = k;
-        const newKoreanNouns = nk;
 
-        function getRandomKoreanNoun(nouns) {
-            if(!nouns || nouns.length === 0) return "데이터 없음";
-            const randomIndex = Math.floor(Math.random() * nouns.length);
-            return nouns[randomIndex];
-        }
-    
-        function displayRandomNouns(outputId, nouns) {
-            const outputDiv = document.getElementById(outputId);
-            outputDiv.innerHTML = "";
-    
-            for (let i = 0; i < 3; i++) {
-                const randomNoun = getRandomKoreanNoun(nouns);
-                const itemBox = document.createElement("div");
-                itemBox.className = "word-box";
-                
-                const paragraph = document.createElement("h3");
-                paragraph.textContent = randomNoun;
-                
-                itemBox.appendChild(paragraph);
-                outputDiv.appendChild(itemBox);
+    <!-- 동작 코드 (한 번만 불러오기) -->
+    <script src="words.js"></script>
 
-                // 단어 사이에 + 표시 넣기 (마지막 요소 제외)
-                if (i < 2) {
-                    const plusSpan = document.createElement("div");
-                    plusSpan.className = "inner-plus";
-                    plusSpan.textContent = "+";
-                    outputDiv.appendChild(plusSpan);
-                }
+    <!-- TRIZ 원리: "번호. 이름:" 부분을 형광펜으로 강조 -->
+    <script>
+        (function () {
+            const box = document.getElementById("newOutput");
+            function highlight() {
+                if (box.querySelector(".triz-name")) return;
+                const target = box.querySelector("p") || box;
+                const text = target.textContent;
+                const idx = text.indexOf(":");
+                if (idx < 0) return;
+                target.textContent = "";
+                const name = document.createElement("span");
+                name.className = "triz-name";
+                name.textContent = text.slice(0, idx + 1);
+                target.appendChild(name);
+                target.appendChild(document.createTextNode(" " + text.slice(idx + 1).trim()));
             }
-        }
-    
-        function displayRandomNoun(outputId, nouns) {
-            const outputDiv = document.getElementById(outputId);
-            outputDiv.innerHTML = "";
-    
-            const randomNoun = getRandomKoreanNoun(nouns);
-            const paragraph = document.createElement("p");
-            paragraph.className = "triz-highlight";
-            paragraph.textContent = randomNoun;
-            outputDiv.appendChild(paragraph);
-        }
-    
-        // 초기 실행
-        window.addEventListener('DOMContentLoaded', () => {
-            displayRandomNouns("output", koreanNouns);
-            displayRandomNoun("newOutput", newKoreanNouns);
-        });
+            new MutationObserver(highlight).observe(box, { childList: true, subtree: true, characterData: true });
+            highlight();
+        })();
     </script>
 </body>
 </html>

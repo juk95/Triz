@@ -1,275 +1,149 @@
-body {
-    margin: 0;
-    background-color: #f0f0f0;
-    font-family: sans-serif;
-    display: flex;
-    justify-content: center;
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap");
+ 
+:root{
+  --bg:#120A24; --panel:#1E1238; --deep:#0B0618;
+  --g:#39FF88; --p:#FF4FD8; --y:#FFE14D; --c:#4DE1FF; --w:#F2F2F2; --sh:#5A1E8C;
 }
-
-/* --- 전체 레이아웃 (RandomImg 스타일 이식) --- */
-.page-wrapper {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 600px;
-    padding: 10px; 
-    box-sizing: border-box;
-    gap: 20px;
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--w);
+  font-family:"DotGothic16",sans-serif; display:flex; justify-content:center;
 }
-
-.container {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: white;
-    border: 2px solid #092207;
-    box-sizing: border-box;
+/* CRT 줄무늬 */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:100;
+  background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.28) 2px 4px);
 }
-
-/* --- 상단 헤더 영역 --- */
-.header1 {
-    width: 100%;
-    height: 70px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #e8f5e9;
+ 
+/* --- 레이아웃 --- */
+.page-wrapper{width:100%; max-width:680px; padding:24px 12px}
+.container{width:100%; display:flex; flex-direction:column; align-items:center}
+ 
+/* --- 헤더 --- */
+.header1{width:100%; padding:18px 0 22px; text-align:center}
+.he1{
+  font-family:"Press Start 2P",monospace; font-size:clamp(20px,5vw,34px); line-height:1.3;
+  color:var(--y); text-shadow:3px 3px 0 var(--p), 6px 6px 0 var(--sh);
 }
-
-.he1 {
-    font-weight: bold;
-    color: #1b5e20;
-    font-size: clamp(30px, 6vw, 40px);
+ 
+/* --- 네비게이션 --- */
+.list{width:100%; border:4px solid var(--c); background:var(--panel); box-shadow:5px 5px 0 var(--c)}
+ul.nav{list-style:none; padding:0; margin:0; display:flex}
+ul.nav > li{
+  position:relative; flex:1; min-height:3.2em;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  border-right:2px solid var(--deep);
 }
-
-/* --- 드롭다운 네비게이션 메인 메뉴 --- */
-
-
-
-
-/* --- 본문 콘텐츠 영역 --- */
-.main {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: white;
-    padding: 15px;
-    box-sizing: border-box;
+ul.nav > li:last-child{border-right:none}
+ul.nav > li > a{
+  display:block; width:100%; padding:10px 4px; color:var(--w); text-decoration:none;
+  font:clamp(8px,2.2vw,11px)/1.5 "Press Start 2P",monospace;
+  word-spacing:-0.6em; letter-spacing:-0.02em;
 }
-
-.list {
-    background-color: #133309;
-    width: 100%;
-    box-sizing: border-box;
+ul.nav > li > a:hover{color:var(--deep); background:var(--c)}
+ul.nav > li > ul{
+  list-style:none; padding:0; margin:0; width:150px; position:absolute; top:100%;
+  left:50%; transform:translateX(-50%); z-index:10;
 }
-
-ul.nav {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    justify-content: center;
+ul.nav > li > ul > li{display:none}
+ul.nav > li:hover > ul > li{display:block}
+ul.nav > li > ul > li > a{display:block; padding:10px; background:var(--panel); color:var(--w); font-size:13px; text-decoration:none; border:2px solid var(--c)}
+ul.nav > li > ul > li > a:hover{background:var(--c); color:var(--deep)}
+ 
+/* --- 본문 --- */
+.main{width:100%; display:flex; flex-direction:column; align-items:center; padding:24px 0}
+.section-title{
+  align-self:flex-start; margin:20px 0 14px;
+  font:clamp(11px,2.8vw,14px) "Press Start 2P",monospace; color:var(--g);
 }
-
-ul.nav > li {
-    position: relative;
-    line-height: 3em;
-    flex: 1;
-    text-align: center;
-    border-right: 1px solid rgba(255, 255, 255, 0.2);
+.section-title::before{content:"★ "}
+ 
+/* --- 단어 3개: 가로 고정, 한 줄 유지, 긴 단어는 줄바꿈 --- */
+.word-flex-container{
+  display:flex; flex-wrap:nowrap; align-items:stretch; justify-content:center;
+  width:100%; gap:clamp(4px,1.5vw,10px); align-items:stretch;
 }
-
-ul.nav > li:last-child {
-    border-right: none;
+.word-box{
+  --bc:var(--c);
+  flex:0 0 auto;
+  width:clamp(90px,27vw,190px);
+  min-height:clamp(70px,18vw,120px);
+  display:flex; justify-content:center; align-items:center; padding:6px;
+  background:var(--deep); border:4px solid var(--bc); box-shadow:5px 5px 0 var(--bc);
 }
-
-ul.nav > li > a {
-    color: #fff;
-    text-decoration: none;
-    font-size: clamp(12px, 3.5vw, 15px);
-    font-weight: bold;
-    display: block;
+.word-slot{display:flex; flex-direction:column; align-items:center; gap:10px}
+.word-slot:nth-child(3) .word-box{--bc:var(--p)}
+.word-slot:nth-child(5) .word-box{--bc:var(--g)}
+.word-slot .word-box{flex:1 1 auto; width:clamp(90px,27vw,190px)}
+ 
+/* 단어 종류 선택 */
+.type-select{
+  width:100%; padding:6px 4px; cursor:pointer;
+  font:clamp(8px,2vw,10px) "Press Start 2P",monospace;
+  color:var(--w); background:var(--panel); border:2px solid var(--c); border-radius:0;
 }
-
-ul.nav > li > a:hover { 
-    color: #e9e4b8;
-    transition: color 200ms;
+.type-select:focus{outline:2px solid var(--y)}
+.word-box h3{
+  margin:0; text-align:center;
+  white-space:normal; word-break:keep-all; overflow-wrap:anywhere;
+  font-size:clamp(14px,3.8vw,24px); font-weight:400; color:var(--y);
 }
-
-/* 서브 메뉴 디자인 */
-ul.nav > li > ul {
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-    width: 150px;
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    box-shadow: 0px 4px 6px rgba(0,0,0,0.15);
+.inner-plus{align-self:center; font:clamp(12px,3vw,18px) "Press Start 2P",monospace; color:var(--y)}
+ 
+/* --- TRIZ 원리 --- */
+.triz-section{
+  width:100%; margin:6px 0 10px; background:var(--panel);
+  border:4px solid var(--y); box-shadow:6px 6px 0 var(--sh);
 }
-
-ul.nav > li > ul > li {
-    display: none;
+.triz-text-box{padding:20px 14px; display:flex; flex-direction:column; align-items:center; text-align:center}
+.triz-text-box h3{margin:0 0 10px; font-size:clamp(15px,4.4vw,18px); color:var(--c)}
+.triz-highlight{margin:0; font-size:clamp(20px,5.5vw,26px); line-height:1.6; color:var(--w)}
+/* 원리 이름: 노란 형광펜 */
+.triz-name{
+  color:#FFFFFF;
+  background:#FFE600;
+  padding:2px 6px;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;
+  text-shadow:
+    -1px -1px 0 #120A24, 1px -1px 0 #120A24,
+    -1px 1px 0 #120A24, 1px 1px 0 #120A24,
+    2px 2px 0 #120A24;
 }
-
-ul.nav > li:hover > ul > li {
-    display: block;
+ 
+/* --- 버튼 --- */
+button{
+  width:100%; max-width:300px; height:52px; margin:22px 0 10px;
+  font:clamp(10px,2.6vw,13px) "Press Start 2P",monospace;
+  background:var(--p); color:var(--deep); border:none; cursor:pointer;
+  box-shadow:5px 5px 0 var(--y); transition:transform .08s, box-shadow .08s;
 }
-
-ul.nav > li > ul > li > a {
-    background: #2e5c24;
-    color: #fff;
-    display: block;
-    padding: 10px;
-    font-size: 12px;
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+button:hover{filter:brightness(1.1)}
+button:active{transform:translate(4px,4px); box-shadow:1px 1px 0 var(--y)}
+ 
+/* --- 광고(줄무늬 제외, 테두리 없음), 카운터, 푸터 --- */
+.ad-space{
+  position:relative; z-index:101;
+  width:90%; min-height:50px; margin-top:24px; display:flex; justify-content:center;
+  background:transparent; border:none;
 }
-
-ul.nav > li > ul > li > a:hover {
-    background: #1b5e20;
+.counter-box{font:10px/1.8 "Press Start 2P",monospace; color:var(--c)}
+.counter-box span{color:var(--y)}
+.footer-credit{font-size:13px; opacity:.6}
+ 
+@media (max-width:480px){
+  .word-box{border-width:3px; box-shadow:3px 3px 0 var(--bc); padding:3px}
+  ul.nav > li > ul{width:110px}
 }
-
-.section-title {
-    font-size: 17px;
-    font-weight: 800;
-    color: #092207;
-    justify-content:first baseline;
-    align-self: flex-start;
-
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+ 
+/* 상자 안 노이즈 제거 */
+.triz-section,
+.word-box,
+.type-select{
+  position:relative;
+  z-index:101;
 }
-
-/* --- 상단 3개 단어 배치 (기존 이미지 3단 레이아웃 커스텀) --- */
-.word-flex-container {
-    display: flex;
-    flex-direction: row; 
-    justify-content: space-between;
-    align-items: center;
-    width: 80%;
-    gap: 3px;
-    box-sizing: border-box;
-}
-
-.word-box {
-    flex: 1; 
-    min-width: 0;
-    aspect-ratio: 1 / 0.6; /* 단어 상자 비율 */
-    box-sizing: border-box;
-    background-color: #f9f9f9;
-    border: 1px solid #ccc;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 4px;
-    padding: 5px;
-}
-
-.word-box h3 {
-    margin: 0;
-    font-size: clamp(12px, 3.5vw, 16px);
-    color: #333;
-    word-break: break-all;
-    text-align: center;
-}
-
-.inner-plus {
-    font-size: clamp(16px, 4vw, 20px);
-    font-weight: bold;
-    color: #093518;
-    padding: 0 2px;
-}
-
-/* --- TRIZ 단어 결과 섹션 (triz-section 스타일 이식) --- */
-.triz-section {
-    display: flex;
-    width: 100%;
-    margin: 15px 0;
-    background-color: #333;
-    color: white;
-    box-sizing: border-box;
-    border: 1px solid #222;
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.triz-text-box {
-    flex: 1; 
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    box-sizing: border-box;
-    text-align: center;
-}
-
-.triz-text-box h3 {
-    margin: 0 0 10px 0;
-    font-size: clamp(14px, 4vw, 16px);
-    color: #e9e4b8;
-    border: none; /* 기존 h3 테두리 제거 */
-    padding: 0;
-}
-
-.triz-highlight {
-    margin: 5px 0 0 0;
-    font-size: clamp(18px, 5vw, 22px);
-    font-weight: bold;
-    color: #66bb6a; /* 강조 초록색 */
-}
-
-/* --- 버튼 스타일 (그린 스퀘어 버튼 이식) --- */
-button {
-    width: 100%;
-    max-width: 280px;
-    height: 45px;
-    background-color: #0b581c;
-    color: #ebeed6;
-    font-size: 18px;
-    font-weight: bold;
-    border: none;
-    border-radius: 5px;
-    margin: 10px 0;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-button:hover {
-    background-color: #126e0a;
-}
-
-/* --- 하단 카피라이트 --- */
-.footer-credit {
-    font-size: 12px;
-    color: #777;
-}
-
-/* --- 반응형 레이아웃 조절 --- */
-@media (max-width: 480px) {
-    .word-flex-container {
-        gap: 2px;
-    }
-    .word-box {
-        padding: 2px;
-    }
-    ul.nav > li > ul {
-        width: 110px; /* 모바일 환경 서브메뉴 축소 */
-    }
-}
-
-/* --- 광고 영역 --- */
-.ad-space {
-    flex: 1; 
-    width: 90%;
-    background-color: #e9e9e9;
-    display: flex;
-    min-height: 50px; /* 모바일에서 너무 길지 않게 수정 */
-}
-
-.counter-box {
-    font-size: 12px;
-    font-weight:300;
-}
+/* 상자 클릭하면 바뀜 (눌리는 효과) */
+.word-box, .triz-section{cursor:pointer}
+.word-box:active{transform:translate(3px,3px); box-shadow:2px 2px 0 var(--bc)}
+.triz-section:active{transform:translate(3px,3px); box-shadow:3px 3px 0 var(--sh)}

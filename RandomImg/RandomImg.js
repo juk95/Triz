@@ -1,74 +1,96 @@
 const trizData = {
-    1: { title: "1. 분할 (Segmentation)", desc: "물체를 독립적인 부분으로 나누거나 분리.\n\n ●큰 가구를 부품별로 나누어 운반과 조립을 편리하게한 조립식 가구 \n ●다단 로켓의 연료를 다 쓴 빈 탱크를 분리해 무게를 줄이고 효율을 높임 \n ●하드디스크 파티션의 하나의 저장공간을 용도별로 나누어 데이터 관리를 최적화 " },
-    2: { title: "2. 추출 (Taking out)", desc: "필요한 부분만 분리하거나 불필요한 부분 제거.\n\n ●에어컨 실외기: 소음과 열이 발생하는 압축기만 따로 건물 밖 설치 \n ●비타민 영양제: 음식을 먹지 않고 몸에 필요한 특정 영양 성분만 농축해 섭취 \n ●선글라스의 자외선 차단 코팅: 가시광선은 통과시키고 눈에 해로운 자외선(유해 요소)만 선택적으로 걸러냄" },
-    3: { title: "3. 국소적 품질 (Local quality)", desc: "물체의 각 부분이 서로 다른 유익한 작용을 하도록 함.\n\n ●지우개 달린 연필: 끝부분에만 지우개 기능을 부여 \n ●식당의 키즈존: 식당 전체 분위기를 통일하지 않고, 구역별로 이용 대상을 나누어 관리 \n ●등산복 하이브리드 원단: 땀이 많이 나는 겨드랑이는 망사로, 바람을 맞는 가슴 부분은 방풍 소재로 " },
-    4: { title: "4. 비대칭 (Asymmetry)", desc: "대칭 형상을 비대칭으로 변화시키거나 비대칭 정도 증대.\n\n ●유선형 마우스: 손의 곡선에 맞춰 한쪽으로 기울어진 비대칭 디자인을 적용해 손목의 피로를 줄임 \n ●비대칭 주차장 라인: 차 문을 열기 편하도록 주차 칸의 한쪽 여유 공간을 더 넓게 배치하는 방식 \n ● 평발 교정용 신발: 발의 안쪽과 바깥쪽 굽 높이를 다르게 하여 걸음걸이를 교정" },
-    5: { title: "5. 통합 (Merging)", desc: "동일하거나 유사한 물체를 통합하거나 결합.\n\n ●복합기: 프린터, 스캐너, 복사기, 팩스를 하나의 기계로 통합하여 공간을 아낌 \n ●올인원 샴푸: 샴푸와 린스 기능을 한 병에 합쳐 머리 감는 시간과 단계를 줄임 \n ●터치스크린: 화면(출력)과 키보드(입력) 장치를 하나의 디스플레이로 통합하여 직관적인 조작을 가능케 함 " },
-    6: { title: "6. 다능성 (Universality)", desc: "하나의 물체가 여러 가지 다른 기능을 수행하도록 함.\n\n ●스마트폰 카메라: 전화기인 스마트폰이 전문 카메라, 캠코더, 녹음기 역할까지 완벽히 대체 \n ●에어컨 겸용 공기청정기: 냉방 장치 내부의 필터를 강화해 별도의 공기청정기 없이도 실내 공기 질을 관리 \n ●소파 베드: 낮에는 거실의 의자(소파)로 사용하고, 밤에는 침대로 변형하여 가구의 점유 공간을 줄임" },
-    7: { title: "7. 포개기(Nesting)", desc: "물체를 다른 물체 안에 포개거나 통과시킴.\n\n ●러시아 인형 (마트료시카): 크기가 다른 인형들을 하나로 겹쳐 넣어 보관 공간을 극도로 줄임 \n ●안테나/셀카봉: 여러 단의 관이 서로의 내부로 들어갔다 나왔다 하며 길이를 조절하고 휴대성을 높임 \n ●중첩 주방 용기: 크기별로 그릇을 겹쳐 쌓아 찬장 안의 수납 공간을 최소화함" },
-    8: { title: "8. 평형추 (Counterweight)", desc: "다른 물체의 유해한 작용을 평형추로 상쇄.\n\n ● 엘리베이터의 무게 균형을 맞추는 평형추\n ● 지게차 뒤쪽의 무거운 무게추\n ● 크레인의 평형 유지 장치" },
-    9: { title: "9. 사전 반대 작용 (Prior Anti-Action)", desc: "유해한 작용을 사전에 반대 작용으로 상쇄.\n\n ● 콘크리트 타설 전 철근에 미리 가하는 인장력\n ● 완충 작용을 위해 미리 압력을 가해둔 용기\n ● 충격이 예상되는 부위에 미리 가해두는 역방향 응력" },
-    10: { title: "10. 사전 작용 (Prior Action)", desc: "필요한 작용을 사전에 일부 또는 전부 수행.\n\n ● 요리 전 미리 재료를 손질해두는 것\n ● 접착식 메모지의 뒷면 접착제 미리 도포\n ● 수술 전 미리 준비된 수술 도구 배치" },
-    11: { title: "11. 사전 보상 (Prior Compensation)", desc: "예측되는 유해한 변화 작용을 미리 보상 증대.\n\n ● 자동차의 에어백 시스템\n ● 비상시를 대비한 예비 발전기\n ● 낙하 시 파손 방지를 위한 완충 포장재" },
-    12: { title: "12. 등전위 (Equipotentiality)", desc: "물체의 수직 이동을 제한하여 에너지 소비 최소화.\n\n ● 공장의 컨베이어 벨트 시스템\n ● 운하의 선박 통과용 갑문\n ● 자동차 정비소의 차량 리프트 높이 조절" },
-    13: { title: "13. 역방향 (The Other Way Round)", desc: "물체나 공정을 역방향으로 변경.\n\n ● 사람이 뛰는 대신 바닥이 움직이는 런닝머신\n ● 부품을 고정하고 공구를 돌리는 대신 공구를 고정하고 부품을 회전\n ● 거꾸로 세워두는 케첩 용기" },
-    14: { title: "14. 곡선화 (Spheroidality/Curvature)", desc: "직선을 곡선이나 구면으로 변경.\n\n ● 아치형 다리의 구조\n ● 공기 저항을 줄이는 자동차의 유선형 디자인\n ● 볼펜의 끝부분에 들어가는 볼(Ball)" },
-    15: { title: "15. 역동성 (Dynamics)", desc: "물체나 환경을 움직이도록 변경.\n\n ● 비행기 착륙 시 접히는 바퀴(랜딩 기어)\n ● 체형에 맞게 각도가 조절되는 의자\n ● 접이식 우산이나 텐트 폴대" },
-    16: { title: "16. 부분적/과잉 작용 (Partial or Excessive Actions)", desc: "작용을 부분적으로만 수행하여 문제 해결.\n\n ● 페인트 칠을 할 때 넉넉히 바른 후 깎아내기\n ● 구멍을 뚫을 때 조금 크게 뚫고 메우기\n ● 정밀한 양을 맞추기 위해 미리 과하게 채운 후 덜어내기" },
-    17: { title: "17. 차원 변경 (Another Dimension)", desc: "2차원 대상을 3차원으로 변경.\n\n ● 평면 주차장을 다층 주차 타워로 변경\n ● 단층 회로 기판을 다층 기판(MLB)으로 설계\n ● 직선형 계단을 나선형 계단으로 변경" },
-    18: { title: "18. 기계적 진동 (Mechanical Vibration)", desc: "물체에 기계적 진동을 적용.\n\n ● 전동 칫솔의 미세 진동\n ● 콘크리트 타설 시 기포 제거를 위한 진동기\n ● 초음파 세척기" },
-    19: { title: "19. 주기적 작용 (Periodic Action)", desc: "물체의 작용을 주기적으로 반복하거나 변화.\n\n ● 사이렌의 끊어지는 경고음\n ● 임팩트 렌치의 반복 타격\n ● 점멸하는 비상등" },
-    20: { title: "20. 유익한 작용 지속 (Continuity of Useful Action)", desc: "물체의 작용을 끊임없이 지속시켜 유효성 증대.\n\n ● 잉크가 끊기지 않는 만년필\n ● 공장의 24시간 자동화 라인\n ● 태양광 충전으로 계속 작동하는 계산기" },
-    21: { title: "21. 고속 처리 (Skipping)", desc: "작업을 고속으로 처리하여 유해한 작용 방지.\n\n ● 플라스틱 사출 시 냉각 전 빠른 성형\n ● 치과 치료용 초고속 드릴(통증 완화)\n ● 열에 약한 재료를 고온에서 순식간에 가공" },
-    22: { title: "22. 유해를 유익으로 (Blessing in Disguise)", desc: "유해한 작용을 유익한 작용으로 변환.\n\n ● 폐열을 이용한 지역 난방 시스템\n ● 독을 희석하여 만드는 백신이나 약물\n ● 소음을 소음으로 잡는 노이즈 캔슬링" },
-    23: { title: "23. 피드백 (Feedback)", desc: "시스템의 출력을 입력으로 되돌려 제어.\n\n ● 설정 온도에 따라 가동을 멈추는 에어컨\n ● 수위가 차면 자동으로 멈추는 정수기\n ● 자동차의 후방 주차 센서 알람" },
-    24: { title: "24. 중개물 (Intermediary)", desc: "두 물체 사이에 다른 중개 물체를 삽입.\n\n ● 뜨거운 냄비를 잡는 주방 장갑\n ● 컴퓨터 본체와 모니터를 연결하는 어댑터\n ● 렌즈 보호를 위한 필터" },
-    25: { title: "25. 셀프 서비스 (Self-service)", desc: "물체 스스로 유익한 작용을 수행하거나 유해한 작용을 방지.\n\n ● 자가 치유 능력이 있는 도료(스크래치 복원)\n ● 사용 후 자동으로 분해되는 친환경 비닐\n ● 스스로 연마되는 칼날" },
-    26: { title: "26. 복사 (Copying)", desc: "값비싼 원본 물체 대신 저렴한 복제품 사용.\n\n ● 실제 건물 짓기 전 만드는 3D 모델링\n ● 고가의 보석 대신 사용하는 모조 보석\n ● 가상 현실(VR)을 이용한 비행 시뮬레이션" },
-    27: { title: "27. 저렴한 수명 단기 물체 (Cheap Short-lived Objects)", desc: "값비싼 장수명 물체 대신 저렴하고 수명이 짧은 물체 사용.\n\n ● 일회용 종이컵과 접시\n ● 수술용 일회용 장갑과 마스크\n ● 쓰고 버리는 일회용 면도기" },
-    28: { title: "28. 기계 시스템 교체 (Mechanics Substitution)", desc: "기계적 수단을 광학, 음향, 전자기 수단으로 교체.\n\n ● 물리적 열쇠 대신 사용하는 지문 인식 스캐너\n ● 기계식 시계 대신 전자식 쿼츠 시계\n ● 유선 연결 대신 무선 통신 기술 적용" },
-    29: { title: "29. 공기 및 유압 구조 (Pneumatics and Hydraulics)", desc: "고체 부품을 기체나 액체 구조로 대체.\n\n ● 금속 스프링 대신 공기 주머니를 쓴 에어 서스펜션\n ● 포장용 공기 에어캡(뽁뽁이)\n ● 유압식 브레이크 시스템" },
-    30: { title: "30. 유연한 껍질과 박막 (Flexible Shells and Thin Films)", desc: "고체 표면을 얇고 유연한 막으로 덮음.\n\n ● 식품 신선도 유지를 위한 랩 포장\n ● 스마트폰 화면 보호 필름\n ● 테니스장 위의 공기막 구조 지붕(에어돔)" },
-    31: { title: "31. 다공성 재료 (Porous Materials)", desc: "물체를 다공성 구조로 만들거나 다공성 재료를 사용.\n\n ● 물을 잘 흡수하는 스펀지\n ● 가볍고 단열이 잘되는 스티로폼\n ● 유해 물질을 걸러내는 활성탄 필터" },
-    32: { title: "32. 변색 (Color Changes)", desc: "물체의 색상을 변경하여 상태를 시각적으로 표시.\n\n ● 가열되면 색이 변하는 프라이팬 지시등\n ● 자외선 양에 따라 색이 변하는 선글라스\n ● 수분 함량에 따라 색이 바뀌는 기저귀 선" },
-    33: { title: "33. 동질성 (Homogeneity)", desc: "두 물체 사이에 다른 물질을 삽입하거나 동일한 물질을 사용.\n\n ● 같은 재료로 만든 다이아몬드 가공용 다이아몬드 공구\n ● 거부 반응을 줄이기 위한 본인 세포 이식\n ● 용접 시 모재와 같은 성분의 용접봉 사용" },
-    34: { title: "34. 거부 및 복원 (Discarding and Recovering)", desc: "물체의 작용을 거부하거나 원래 상태로 복원.\n\n ● 다 쓰고 버리는 로켓 연료 탱크(단 분리)\n ● 물에 녹아 없어지는 캡슐 약제\n ● 형상 기억 합금을 이용한 형태 복원" },
-    35: { title: "35. 속성 변환 (Parameter Changes)", desc: "물체의 물리적 상태나 농도, 밀도, 유연성 등을 변경.\n\n ● 액체 비누를 거품 형태로 변환해 사용\n ● 고체 금속을 녹여 액체 상태로 주조\n ● 유연성이 필요한 부위에 고무 소재 적용" },
-    36: { title: "36. 상전이 (Phase Transitions)", desc: "물질의 물리적 상태(고체, 액체, 기체) 변화 이용.\n\n ● 냉매의 기화열을 이용한 냉장고\n ● 얼음이 얼 때 부피가 팽창하는 힘 이용\n ● 열 파이프(Heat Pipe)를 이용한 PC 냉각" },
-    37: { title: "37. 열팽창 (Thermal Expansion)", desc: "열에 의한 팽창 계수의 차이를 이용.\n\n ● 두 금속의 팽창 차를 이용한 바이메탈 온도 조절기\n ● 뜨거운 물에 부어 뚜껑을 여는 유리병\n ● 철로의 이음새 간격 설계" },
-    38: { title: "38. 강력 산화제 (Strong Oxidants)", desc: "산소나 강력 산화제를 사용하여 화학 반응 강화.\n\n ● 잠수함 내의 산소 발생 장치\n ● 고공 비행을 위한 농축 산소 공급\n ● 오존을 이용한 살균 및 소독" },
-    39: { title: "39. 비활성 환경 (Inert Atmosphere)", desc: "공기 대신 비활성 기체 분위기 사용.\n\n ● 질소를 채워 넣은 과자 봉지\n ● 아르곤 가스를 채운 전구 내부\n ● 진공 포장된 식품" },
-    40: { title: "40. 복합재료 (Composite Materials)", desc: "서로 다른 특성의 재료를 결합하여 새로운 특성 구현.\n\n ● 가볍고 강한 탄소 섬유 자전거\n ● 철근과 콘크리트를 합친 구조물\n ● 합판이나 샌드위치 판넬" }
+    1: { title: "1. Segmentation", desc: "Divide an object into independent parts or separate it.\n\n ●Modular furniture: large furniture split into parts for easier transport and assembly \n ●Multi-stage rockets: empty fuel tanks are jettisoned to reduce weight and increase efficiency \n ●Hard disk partitions: one storage space divided by purpose to optimize data management " },
+    2: { title: "2. Taking out", desc: "Separate only the necessary part, or remove the unnecessary part.\n\n ●Air conditioner outdoor unit: only the noisy, heat-generating compressor is installed outside the building \n ●Vitamin supplements: concentrate only the specific nutrients the body needs, instead of eating whole foods \n ●UV-blocking coating on sunglasses: lets visible light through and selectively filters out only the harmful UV rays" },
+    3: { title: "3. Local quality", desc: "Make each part of an object perform a different useful function.\n\n ●Pencil with an eraser: only the end has the erasing function \n ●Kids' zone in a restaurant: instead of one uniform atmosphere, the space is divided by zone according to who uses it \n ●Hybrid hiking apparel fabric: mesh for sweaty underarms, windproof material for the chest area exposed to wind " },
+    4: { title: "4. Asymmetry", desc: "Change a symmetrical shape to an asymmetrical one, or increase the degree of asymmetry.\n\n ●Ergonomic mouse: an asymmetrical design tilted to one side to fit the curve of the hand, reducing wrist fatigue \n ●Asymmetrical parking lines: a parking space with extra room on one side so the car door can be opened easily \n ● Flat-foot correction shoes: different heel heights on the inner and outer sides of the foot to correct the walking pattern" },
+    5: { title: "5. Merging", desc: "Merge or combine identical or similar objects.\n\n ●Multifunction printer: printer, scanner, copier, and fax combined in one machine to save space \n ●All-in-one shampoo: shampoo and conditioner in one bottle to cut washing time and steps \n ●Touchscreen: combines the display (output) and keyboard (input) into one screen for intuitive operation " },
+    6: { title: "6. Universality", desc: "Make one object perform several different functions.\n\n ●Smartphone camera: a phone that fully replaces a professional camera, camcorder, and voice recorder \n ●Air conditioner with air purifier: reinforced filters inside the cooling unit manage indoor air quality without a separate air purifier \n ●Sofa bed: used as a living room sofa by day and converted into a bed at night, reducing the space the furniture takes up" },
+    7: { title: "7. Nesting", desc: "Place an object inside another object, or pass it through another.\n\n ●Russian nesting dolls (Matryoshka): dolls of different sizes fit inside one another, drastically reducing storage space \n ●Antennas/selfie sticks: multiple tube sections slide in and out of each other to adjust length and improve portability \n ●Stackable kitchen containers: bowls stacked by size to minimize cupboard storage space" },
+    8: { title: "8. Counterweight", desc: "Offset the harmful action of an object with a counterweight.\n\n ● Counterweight that balances the weight of an elevator\n ● The heavy counterweight at the rear of a forklift\n ● A crane's balance-maintaining device" },
+    9: { title: "9. Prior Anti-Action", desc: "Offset a harmful action in advance with an opposing action.\n\n ● Tension applied to rebar in advance before pouring concrete\n ● A container pressurized in advance for cushioning\n ● Reverse stress applied in advance to areas where impact is expected" },
+    10: { title: "10. Prior Action", desc: "Perform the required action, in whole or in part, in advance.\n\n ● Preparing ingredients ahead of time before cooking\n ● Adhesive pre-applied to the back of sticky notes\n ● Surgical tools laid out and prepared before an operation" },
+    11: { title: "11. Prior Compensation", desc: "Compensate in advance for an expected harmful change.\n\n ● A car's airbag system\n ● A backup generator for emergencies\n ● Cushioning packaging material to prevent damage from drops" },
+    12: { title: "12. Equipotentiality", desc: "Limit the vertical movement of an object to minimize energy consumption.\n\n ● A factory conveyor belt system\n ● Canal locks for ships to pass through\n ● Height adjustment of a car lift in an auto repair shop" },
+    13: { title: "13. The Other Way Round", desc: "Reverse the object or the process.\n\n ● A treadmill, where the floor moves instead of the person running\n ● Holding the tool still and rotating the part, instead of fixing the part and rotating the tool\n ● A ketchup container stored upside down" },
+    14: { title: "14. Spheroidality/Curvature", desc: "Change straight lines to curves or spheres.\n\n ● The structure of an arch bridge\n ● The streamlined design of a car to reduce air resistance\n ● The ball at the tip of a ballpoint pen" },
+    15: { title: "15. Dynamics", desc: "Change an object or environment so that it can move.\n\n ● Wheels that fold up when an airplane is in flight (landing gear)\n ● A chair whose angle adjusts to the body shape\n ● Folding umbrellas or tent poles" },
+    16: { title: "16. Partial or Excessive Actions", desc: "Solve a problem by performing an action only partially, or by doing slightly more than needed.\n\n ● Applying paint generously, then scraping off the excess\n ● Drilling a hole a little too big, then filling it in\n ● Overfilling first, then removing the excess to reach a precise amount" },
+    17: { title: "17. Another Dimension", desc: "Change a 2D object into a 3D one.\n\n ● Converting a flat parking lot into a multi-level parking tower\n ● Designing a single-layer circuit board as a multilayer board (MLB)\n ● Changing a straight staircase into a spiral staircase" },
+    18: { title: "18. Mechanical Vibration", desc: "Apply mechanical vibration to an object.\n\n ● The fine vibration of an electric toothbrush\n ● A vibrator that removes air bubbles when pouring concrete\n ● An ultrasonic cleaner" },
+    19: { title: "19. Periodic Action", desc: "Repeat or vary an object's action periodically.\n\n ● The intermittent warning sound of a siren\n ● The repeated striking of an impact wrench\n ● Flashing emergency lights" },
+    20: { title: "20. Continuity of Useful Action", desc: "Keep an object's action running without interruption to increase its effectiveness.\n\n ● A fountain pen whose ink never runs out\n ● A 24-hour automated production line in a factory\n ● A calculator that keeps working on solar charging" },
+    21: { title: "21. Skipping", desc: "Perform an operation at high speed to avoid a harmful action.\n\n ● Fast molding before cooling in plastic injection\n ● Ultra-high-speed dental drills (reducing pain)\n ● Processing heat-sensitive materials at high temperature in an instant" },
+    22: { title: "22. Blessing in Disguise", desc: "Convert a harmful action into a useful one.\n\n ● District heating systems that use waste heat\n ● Vaccines and drugs made by diluting poison\n ● Noise-canceling that fights noise with noise" },
+    23: { title: "23. Feedback", desc: "Return a system's output to its input to control it.\n\n ● An air conditioner that stops running at the set temperature\n ● A water purifier that stops automatically when the water level is full\n ● A car's rear parking sensor alarm" },
+    24: { title: "24. Intermediary", desc: "Insert another object between two objects.\n\n ● Kitchen mitts for holding a hot pot\n ● An adapter connecting a computer and a monitor\n ● A filter to protect a lens" },
+    25: { title: "25. Self-service", desc: "Let an object perform a useful action itself or prevent a harmful one.\n\n ● Self-healing paint (scratch repair)\n ● Eco-friendly plastic bags that decompose automatically after use\n ● Self-sharpening blades" },
+    26: { title: "26. Copying", desc: "Use an inexpensive copy instead of an expensive original object.\n\n ● A 3D model made before constructing a real building\n ● Imitation jewelry used instead of costly gems\n ● Flight simulation using virtual reality (VR)" },
+    27: { title: "27. Cheap Short-lived Objects", desc: "Use cheap, short-lived objects instead of expensive, long-lived ones.\n\n ● Disposable paper cups and plates\n ● Disposable surgical gloves and masks\n ● Use-and-throw-away disposable razors" },
+    28: { title: "28. Mechanics Substitution", desc: "Replace mechanical means with optical, acoustic, or electromagnetic means.\n\n ● A fingerprint scanner instead of a physical key\n ● An electronic quartz watch instead of a mechanical watch\n ● Wireless communication technology instead of wired connections" },
+    29: { title: "29. Pneumatics and Hydraulics", desc: "Replace solid parts with gas or liquid structures.\n\n ● Air suspension that uses an air bag instead of a metal spring\n ● Air-filled bubble wrap for packaging\n ● A hydraulic brake system" },
+    30: { title: "30. Flexible Shells and Thin Films", desc: "Cover a solid surface with a thin, flexible film.\n\n ● Plastic wrap to keep food fresh\n ● Screen protector film for smartphones\n ● An air-supported roof structure over a tennis court (air dome)" },
+    31: { title: "31. Porous Materials", desc: "Make an object porous or use porous materials.\n\n ● A sponge that absorbs water well\n ● Lightweight, well-insulating Styrofoam\n ● An activated carbon filter that removes harmful substances" },
+    32: { title: "32. Color Changes", desc: "Change the color of an object to show its state visually.\n\n ● A frying pan indicator that changes color when heated\n ● Sunglasses that change color depending on the amount of UV light\n ● A diaper line that changes color depending on moisture content" },
+    33: { title: "33. Homogeneity", desc: "Insert another substance between two objects, or use the same substance.\n\n ● A diamond tool made of the same material for processing diamonds\n ● Transplanting a patient's own cells to reduce rejection\n ● Using a welding rod with the same composition as the base metal when welding" },
+    34: { title: "34. Discarding and Recovering", desc: "Discard an object's action or restore it to its original state.\n\n ● Rocket fuel tanks that are discarded after use (stage separation)\n ● Capsule medicine that dissolves in water and disappears\n ● Restoring shape using shape-memory alloys" },
+    35: { title: "35. Parameter Changes", desc: "Change an object's physical state, concentration, density, flexibility, and so on.\n\n ● Converting liquid soap into foam for use\n ● Melting solid metal into a liquid state for casting\n ● Applying rubber material to areas that need flexibility" },
+    36: { title: "36. Phase Transitions", desc: "Use changes in a substance's physical state (solid, liquid, gas).\n\n ● A refrigerator that uses the heat of vaporization of a refrigerant\n ● Using the expansion force of water as it freezes\n ● PC cooling with a heat pipe" },
+    37: { title: "37. Thermal Expansion", desc: "Use differences in thermal expansion coefficients.\n\n ● A bimetal thermostat that uses the difference in expansion between two metals\n ● A glass jar whose lid opens when hot water is poured over it\n ● Designing the gaps at railway joints" },
+    38: { title: "38. Strong Oxidants", desc: "Use oxygen or strong oxidants to enhance chemical reactions.\n\n ● An oxygen generator inside a submarine\n ● Supplying concentrated oxygen for high-altitude flight\n ● Sterilization and disinfection using ozone" },
+    39: { title: "39. Inert Atmosphere", desc: "Use an inert gas atmosphere instead of air.\n\n ● Snack bags filled with nitrogen\n ● The inside of a light bulb filled with argon gas\n ● Vacuum-packed food" },
+    40: { title: "40. Composite Materials", desc: "Combine materials with different properties to achieve new properties.\n\n ● A light and strong carbon fiber bicycle\n ● Structures combining rebar and concrete\n ● Plywood and sandwich panels" }
             
     // ... 계속 추가 ...
 };
 
 function loadImages() {
-    // 1. 상단 3개의 온라인 랜덤 이미지 로드
+    // 1. Load 3 random images
     const images = ['randomImage1', 'randomImage2', 'randomImage3'];
     images.forEach(id => {
-        const rand = Math.floor(Math.random() * 1000);
+        const rand = Math.floor(Math.random() * 100000);
         document.getElementById(id).src = `https://picsum.photos/300/300?random=${rand}`;
     });
 
-    // 2. 하단 1~40번 TRIZ 로컬 이미지 및 텍스트 로드
-    const trizNumber = Math.floor(Math.random() * 40) + 1; // 1부터 40 사이의 랜덤 숫자
+    // 2. Pick a random TRIZ principle (1-40)
+    const trizNumber = Math.floor(Math.random() * 40) + 1;
 
-    // 🔥 핵심 수정 부분: 파일 이름 형식을 Triz_숫자.png 로 맞춤
-    document.getElementById('trizLocalImage').src = `./Triz-img/Triz_${trizNumber}.png`;
-
-    // 텍스트 설정 (데이터가 비어있을 경우를 대비한 기본값 처리)
-    const info = trizData[trizNumber] || { 
-        title: `${trizNumber}번 원리`, 
-        desc: "설명이 아직 작성되지 않았습니다." 
+    const info = trizData[trizNumber] || {
+        title: `Principle ${trizNumber}`,
+        desc: "No description yet."
     };
 
     document.getElementById('trizTitle').textContent = info.title;
     document.getElementById('trizDesc').textContent = info.desc;
 }
 
-// 이벤트 리스너 등록
+// Events
 document.addEventListener('DOMContentLoaded', loadImages);
 document.getElementById('refreshButton').addEventListener('click', loadImages);
 
+// Click one image to change only that one
+['randomImage1', 'randomImage2', 'randomImage3'].forEach(id => {
+    const el = document.getElementById(id);
+    el.style.cursor = 'pointer';
+    el.title = 'Click to change this image';
+    el.addEventListener('click', () => {
+        const rand = Math.floor(Math.random() * 100000);
+        el.src = `https://picsum.photos/300/300?random=${rand}`;
+    });
+});
+
+// Click the TRIZ box to change only the principle
+function loadTriz() {
+    const trizNumber = Math.floor(Math.random() * 40) + 1;
+    const info = trizData[trizNumber] || {
+        title: `Principle ${trizNumber}`,
+        desc: "No description yet."
+    };
+    document.getElementById('trizTitle').textContent = info.title;
+    document.getElementById('trizDesc').textContent = info.desc;
+}
+
+const trizBox = document.querySelector('.triz-section');
+trizBox.style.cursor = 'pointer';
+trizBox.title = 'Click to change the principle';
+trizBox.addEventListener('click', loadTriz);
 
