@@ -22,7 +22,7 @@ font{background:none !important; box-shadow:none !important}
 
 @media (max-width:480px){ .lang-bar label{display:none} }
 
-/* 제목 줄 오른쪽 끝에 두는 버전 (RandomImg, koreanNouns) */
+/* 제목 줄 오른쪽 끝에 두는 버전 (RandomImg, RandomWord) */
 body.lang-in-header{padding-bottom:0}
 .header1[data-lang-slot]{
   display:flex !important; justify-content:space-between !important; align-items:center !important;
