@@ -148,3 +148,10 @@ button:active{transform:translate(4px,4px); box-shadow:1px 1px 0 var(--y)}
 
 .triz-section:active{transform:translate(3px,3px); box-shadow:3px 3px 0 var(--sh)}
 
+
+/* --- 휴대폰: 이미지 3개 한 줄 유지 + 세로 25% 더 길게 --- */
+@media (max-width:600px){
+  .main{flex-wrap:nowrap; gap:3px}
+  .img-wrapper{aspect-ratio:4/5}
+  .plus{font-size:10px}
+}

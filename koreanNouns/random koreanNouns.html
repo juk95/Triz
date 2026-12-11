@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Invention Technique: TRIZ + Random Words</title>
     <link rel="stylesheet" href="./triz.css">
-    <link rel="stylesheet" href="../lang.css">
+    <link rel="stylesheet" href="../lang.css?v=3">
     <script type="module" src="../count/count.js"></script>
 </head>
 <body>
     <div class="page-wrapper">
 
         <div class="container">
-            <div class="header1">
+            <div class="header1" data-lang-slot>
                 <div class="he1">TRIZ Invention Technique</div>
             </div>
 
@@ -33,9 +33,9 @@
                     <div class="word-slot">
                         <div class="word-box"><h3 id="word1">-</h3></div>
                         <select id="type1" class="type-select" aria-label="Word 1 type">
-                            <option value="noun" selected>Noun</option>
+                            <option value="noun">Noun</option>
                             <option value="verb">Verb</option>
-                            <option value="adjective">Adjective</option>
+                            <option value="adjective" selected>Adjective</option>
                             <option value="situation">Situation</option>
                         </select>
                     </div>
@@ -46,9 +46,9 @@
                         <div class="word-box"><h3 id="word2">-</h3></div>
                         <select id="type2" class="type-select" aria-label="Word 2 type">
                             <option value="noun">Noun</option>
-                            <option value="verb" selected>Verb</option>
+                            <option value="verb">Verb</option>
                             <option value="adjective">Adjective</option>
-                            <option value="situation">Situation</option>
+                            <option value="situation" selected>Situation</option>
                         </select>
                     </div>
 
@@ -57,9 +57,9 @@
                     <div class="word-slot">
                         <div class="word-box"><h3 id="word3">-</h3></div>
                         <select id="type3" class="type-select" aria-label="Word 3 type">
-                            <option value="noun">Noun</option>
+                            <option value="noun" selected>Noun</option>
                             <option value="verb">Verb</option>
-                            <option value="adjective" selected>Adjective</option>
+                            <option value="adjective">Adjective</option>
                             <option value="situation">Situation</option>
                         </select>
                     </div>
@@ -130,6 +130,6 @@
         })();
     </script>
     <!-- 언어 선택 (구글 번역, 모든 페이지 공용) -->
-    <script src="../lang.js"></script>
+    <script src="../lang.js?v=3"></script>
 </body>
 </html>

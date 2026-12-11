@@ -41,6 +41,11 @@
   }
 
   var current = getSaved();
+  // 번역 중이면 <html>에 표시 (번역 글씨 크기 키우는 CSS용)
+  function markLang(lang) {
+    document.documentElement.classList.toggle('trz-tr', lang !== 'en');
+  }
+  markLang(current);
   if (current !== 'en') setCookie(current); // 하위 페이지에서도 쿠키 다시 세팅
 
   // 하단 중앙 언어 목록 만들기
@@ -55,7 +60,15 @@
     sel.appendChild(o);
   });
   sel.value = current;
-  document.body.appendChild(bar);
+  // data-lang-slot 있는 페이지는 제목 줄 오른쪽 끝에, 없으면 하단 중앙에
+  var slot = document.querySelector('[data-lang-slot]');
+  if (slot) {
+    bar.classList.add('lang-inline');
+    document.body.classList.add('lang-in-header');
+    slot.appendChild(bar);
+  } else {
+    document.body.appendChild(bar);
+  }
 
   var holder = document.createElement('div');
   holder.id = 'google_translate_element';
@@ -138,6 +151,7 @@
   sel.addEventListener('change', function () {
     var lang = sel.value;
     save(lang);
+    markLang(lang);
     if (lang === 'en') { location.reload(); return; }
     applyToCombo(lang, 0);
     setTimeout(watch, 2500);

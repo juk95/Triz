@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Invention Technique: TRIZ + Random Image</title>
     <link rel="stylesheet" href="./RandomImg.css">
-    <link rel="stylesheet" href="../lang.css">
+    <link rel="stylesheet" href="../lang.css?v=3">
     <script src="RandomImg.js" defer></script>
     <script type="module" src="../count/count.js"></script>
 </head>
@@ -13,7 +13,7 @@
     <div class="page-wrapper">
 
         <div class="container">
-            <div class="header1" style="width:100%; height:60px; display:flex; justify-content:center; align-items:center; background:#edf7fc;">
+            <div class="header1" data-lang-slot style="width:100%; height:60px; display:flex; justify-content:center; align-items:center; background:#edf7fc;">
                 <div class="he1" style="font-weight:bold; color:#355bad; font-size: 35px;">TRIZ Invention Technique</div>
             </div>
             <div class="list">
@@ -64,18 +64,15 @@
             <div class="footer">
                 <div class="r3c1">
                     <a href="https://en.wikipedia.org/wiki/TRIZ" target="_blank" rel="noopener noreferrer">
-                      <strong>Reference</strong><br>What is TRIZ?
-                   </a>
+                      <div><strong>Reference</strong></div><div>What is TRIZ?</div></a>
                 </div>
                 <div class="r3c2">
                     <a href="https://namu.wiki/w/TRIZ" target="_blank" style="text-decoration: none; color: inherit; display: block;">
-                        <strong>How to Use</strong><br>Idea Generation Method
-                    </a>
+                        <div><strong>How to Use</strong></div><div>Idea Generation Method</div></a>
                 </div>
                 <div class="r3c3">
                     <a href="./html_back_ground/ver_note.html" >
-                        <strong>Patch Notes</strong><br>version 1.0
-                    </a>
+                        <div><strong>Patch Notes</strong></div><div>version 1.0</div></a>
                 </div>
             </div>
 
@@ -95,6 +92,6 @@
 
 
         <!-- 언어 선택 (구글 번역, 모든 페이지 공용) -->
-    <script src="../lang.js"></script>
+    <script src="../lang.js?v=3"></script>
 </body>
 </html>

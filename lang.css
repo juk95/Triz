@@ -21,3 +21,37 @@ body{top:0 !important}
 font{background:none !important; box-shadow:none !important}
 
 @media (max-width:480px){ .lang-bar label{display:none} }
+
+/* 제목 줄 오른쪽 끝에 두는 버전 (RandomImg, koreanNouns) */
+body.lang-in-header{padding-bottom:0}
+.header1[data-lang-slot]{
+  display:flex !important; justify-content:space-between !important; align-items:center !important;
+  gap:12px; text-align:left !important;
+}
+.header1[data-lang-slot] .he1{flex:1 1 auto; min-width:0; text-align:left}
+.lang-bar.lang-inline{
+  position:relative; left:auto; bottom:auto; transform:none; z-index:101;
+  flex:0 0 auto; padding:6px 8px; gap:8px;
+}
+@media (max-width:700px){ .lang-bar.lang-inline label{display:none} }
+@media (max-width:480px){
+  .header1[data-lang-slot] .he1{font-size:15px !important}
+  .lang-bar.lang-inline{padding:4px; border-width:2px; box-shadow:3px 3px 0 #5A1E8C}
+  .lang-bar.lang-inline select{font-size:12px; padding:4px; max-width:96px}
+}
+
+/* 번역됐을 때: 픽셀 영문 폰트에 없는 글자는 작게 보여서, 크기를 키움 (html.trz-tr 은 lang.js가 붙임) */
+html.trz-tr ul.nav > li > a,
+html.trz-tr ul.nav > li > a *{font-family:"DotGothic16",sans-serif !important; font-size:clamp(14px,3.6vw,18px) !important}
+html.trz-tr .section-title,
+html.trz-tr .section-title *{font-family:"DotGothic16",sans-serif !important; font-size:clamp(18px,4.6vw,24px) !important}
+html.trz-tr .type-select,
+html.trz-tr .type-select option{font-family:"DotGothic16",sans-serif !important; font-size:clamp(13px,3.2vw,16px) !important}
+html.trz-tr .container button,
+html.trz-tr .container button *{font-family:"DotGothic16",sans-serif !important; font-size:clamp(17px,4.4vw,22px) !important; letter-spacing:2px}
+html.trz-tr :is(.r3c1, .r3c2, .r3c3) a strong,
+html.trz-tr .counter-box,
+html.trz-tr .counter-box *{font-family:"DotGothic16",sans-serif !important; font-size:15px !important}
+@media (max-width:480px){
+  html.trz-tr .header1[data-lang-slot] .he1{font-size:20px !important}
+}
